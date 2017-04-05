@@ -6,6 +6,7 @@ You can find build under [releases](https://github.com/open-eid/MOPP-iOS/release
 2. Drag and drop framework to you project in Xcode.
 3. Select **General** tab in your project settings and add MoppLib.framework under **Embedded binaries**
 4. In **Build Settings**, set **Always Embed Swift Standard Libraries** to **YES**
+5. In **Build Settings**, set **Enable Bitcode** to **NO**
 
 # MoppLib framework setup
 You're almost done. In order for library to work with containers, it needs to prepare a few things first. For that you need to call setup method. We recommend you to do this at earliest opportunity, preferably in **AppDelegate application:didFinishLaunchingWithOptions:**. Setup will take some time, so you need to make sure it finishes first before starting any container actions.
