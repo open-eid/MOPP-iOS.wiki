@@ -19,6 +19,23 @@ NSString *result = isInserted ? @"Card is inserted" : @"Card is not found";
 }];
 ```
 
+MoppLib can also send you notifications when card status changes. To get notifications, add observer for kMoppLibNotificationReaderStatusChanged
+
+```
+- (void)viewDidLoad {
+  [super viewDidLoad];
+  [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(cardStatusChanged) name:kMoppLibNotificationReaderStatusChanged object:nil];
+}
+
+- (void)cardStatusChanged {
+  BOOL isReaderConnected = [MoppLibCardActions isReaderConnected];
+  
+  [MoppLibCardActions isCardInserted:^(BOOL isInserted) {
+    // Card status updated
+  }];
+}
+```
+
 # Reading public data on card
 You can get some data from ID card, that is publicly available. This includes things like card owner name, birth date, document number etc.
 
@@ -114,4 +131,33 @@ MoppLib provides methods for getting retry counter value from ID card. The numbe
 } failure:^(NSError *error) {
   NSLog(@"Failed to get PIN2 retry count: %@", error);
 }];
+```
+
+MoppLib can also send you notifications when retry counter changes. To get notifications, add observer for kMoppLibNotificationRetryCounterChanged
+
+```
+- (void)viewDidLoad {
+  [super viewDidLoad];
+  [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(retryCounterChanged) name:kMoppLibNotificationRetryCounterChanged object:nil];
+}
+
+- (void)retryCounterChanged {
+  [MoppLibCardActions pin1RetryCountWithViewController:self success:^(NSNumber *count) {
+    NSLog(@"PIN1 counter changed to %@", count);
+  } failure:^(NSError *error) {
+    NSLog(@"Error %@", error);
+  }];
+  
+  [MoppLibCardActions pin2RetryCountWithViewController:self success:^(NSNumber *count) {
+    NSLog(@"PIN2 counter changed to %@", count);
+  } failure:^(NSError *error) {
+    NSLog(@"Error %@", error);
+  }];
+  
+  [MoppLibCardActions pukRetryCountWithViewController:self success:^(NSNumber *count) {
+    NSLog(@"PUK counter changed to %@", count);
+  } failure:^(NSError *error) {
+    NSLog(@"Error %@", error);
+  }];
+}
 ```
