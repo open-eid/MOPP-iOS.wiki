@@ -1,7 +1,9 @@
 # Creating container
-Before you can sign documents, you need to add them to a container. Use createContainerWithPath:withDataFilePaths:success:failure:. Make sure you include container name and .bdoc or .asice extension in container path.
+Before you can sign documents, you need to add them to a container. <br></br>
+Use [createContainer](../wiki/API-documentation#container_actions_create_container) method. 
+Make sure you include container name and .bdoc or .asice extension in container path.
 
-```  
+```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 NSString *filePaths = @[@"path/to/file"];
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
@@ -16,8 +18,8 @@ MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstanc
 # Adding and removing files
 Files can be added to existing container or removed, but only if container has not been signed by anyone yet.
 
-Example for adding files:
-```
+To add files to container use [addDataFilesToContainer](../wiki/API-documentation#container_actions_add_file) method:
+```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 NSString *filePaths = @[@"path/to/file"];
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
@@ -29,8 +31,8 @@ MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstanc
 }];
 ```
 
-Example for removing file:
-```
+To remove files from container use [removeDataFileFromContainer](../wiki/API-documentation#container_actions_remove_file) method:
+```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
 
@@ -44,12 +46,29 @@ MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstanc
 # Adding and removing signatures
 Signatures can be added to containers only. Add all documents to container before signing it. Additional files can't be added to already signed container. If you still need to add files to signed container, you need to remove all signatures from it first and have all parties sign updated container again.
 
-There are two options for signing - with Mobile-ID or with physical ID card. You should let user choose between those two methods. MoppLib has separate methods for both cases.
+There are two options for signing - with Mobile-ID or with physical ID-card. You should let user choose between those two methods. MoppLib has separate methods for both cases.
 
-## Adding signature with physical ID card
-For signing with physical id card, user must have a card reader, that they can connect to their device. MoppLib currently supports one card reader ([ACR3901U-S1](http://www.acs.com.hk/en/products/392/acr3901u-s1-secure-bluetooth%C2%AE-contact-card-reader/)). You don't need to worry about creating connection to it. MoppLib will take care of that part for you.
+## Adding signature with physical ID-card
+For signing with physical ID-card, user must have a card reader, that they can connect to their device. <br></br>
+MoppLib currently supports two card readers:
+* [ACR3901U-S1](http://www.acs.com.hk/en/products/392/acr3901u-s1-secure-bluetooth%C2%AE-contact-card-reader/) 
+* [Feitian iR301](https://www.ftsafe.com/products/reader/iOS_Reader/Specification)
 
+In order to add a signature to the container with ID-card or acquiring ID-card information you must first start discovering supported card readers by using [startDiscoveringReaders](../wiki/API-documentation#readers_manager_start) method.<br></br>
+When finished working with ID-card related functionality, [stopDiscoveringReaders](../wiki/API-documentation#readers_manager_stop) method should be called.<br></br>
+Implement [MoppLibCardReaderManagerDelegate](../wiki/API-documentation#readers_manager_delegate) protocol to receive status about the card reader state.
+
+Set the delegate by calling MoppLibCardReaderManager's method setDelegate:
+```objectivec
+[[MoppLibCardReaderManager sharedInstance] setDelegate:self];
 ```
+where 'self' being the object implementing ```MoppLibCardReaderManagerDelegate protocol```.
+
+ID-card related methods can be used only when state [CardConnected](../wiki/API-documentation#readers_manager_reader_status) has been returned from [moppLibCardReaderStatusDidChange](../wiki/API-documentation#readers_manager_delegate) method.
+
+To add signature with ID-card, use [addSignature](../wiki/API-documentation#container_actions_addsignature) method:
+
+```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
 
@@ -63,7 +82,9 @@ MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstanc
 ## Adding signature with Mobile-ID
 For signing with Mobile-ID, you must provide some data about the person that is providing signature. Id code and phone number are required to verify, that SIM card is allowed to give signature. 
 
-```
+To add signature with Mobile-ID use [mobileCreateSignatureWithContainer](../wiki/API-documentation#mobile_id_create_signature) method:
+
+```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 NSString *number = @"+37255555555";
 NSString *idCode = @"47101010033";
@@ -92,17 +113,19 @@ Status block will be called with updated container when signature is successfull
 
 ## Canceling Mobile-ID status polling
 If you choose to block user actions while Mobile-ID is used for signing, you may want to allow user to cancel signing if it takes too long.
-```
+
+To cancel Mobile-ID status polling use [cancelMobileSignatureStatusPolling](../wiki/API-documentation#mobile_id_cancel_polling) method:
+```objectivec
 [[MoppLibService sharedInstance] cancelMobileSignatureStatusPolling];
 ```
 
 # Container contents
-MoppLibContainer object gives you basic information about contents of container. If you don't have MoppLibContainer object, you can let MoppLib to create it like this:
-```
+MoppLibContainer object gives you basic information about contents of container. If you don't have MoppLibContainer object, you can let MoppLib to create it with method [openContainer](../wiki/API-documentation#container_actions_open_container) like this:
+```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
 
-[sharedInstance getContainerWithPath:containerPath success:^(MoppLibContainer *container) {
+[sharedInstance openContainerWithPath:containerPath success:^(MoppLibContainer *container) {
   // Got container
 } failure:^(NSError *error) {
   NSLog(@"Failed to get container: %@", error);
@@ -111,7 +134,8 @@ MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstanc
 
 MoppLibContainer will give you a list of signatures and file attached to container. If you need to access one of the files in it, you need to export it somewhere where your application has access. 
 
-```
+To extract data file from container and save it use [saveDataFile](../wiki/API-documentation#container_actions_savedatafile) method:
+```objectivec
 NSString *containerPath = @"path/to/container.bdoc";
 NSString *filePath = @"path/to/file/in/container";
 NSString *savePath = @"path/where/to/save";
