@@ -5,7 +5,6 @@
 * [Working with card readers][working-with-card-readers]
 * [Crypto actions][crypto-actions]
 * [API documentation][api-documentation]
-* [Release notes][release-notes]
 
 
 [home]: ../wiki/Home
@@ -14,4 +13,3 @@
 [working-with-card-readers]: ../wiki/Working-with-card-readers
 [crypto-actions]: ../wiki/Crypto-actions
 [api-documentation]: ../wiki/API-documentation
-[release-notes]: ../wiki/Release-notes

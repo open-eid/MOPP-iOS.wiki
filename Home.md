@@ -16,5 +16,3 @@ To learn what you can do with physical ID-card, go to [Working with card reader]
 [Crypto Actions](../wiki/Crypto-actions) will teach you how to encrypt and decrypt with MoppLib.
 
 To get acquainted with all the available functionality, visit [API documentation](../wiki/API-documentation) section.
-
-To see what has changed in different versions of the app, visit [Release notes](../wiki/Release-notes) sections.
