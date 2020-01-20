@@ -1,5 +1,6 @@
 # Wiki menu
 * [Home][home]
+* [Building source code with Xcode][building-source-code-with-xcode]
 * [Getting started][getting-started]
 * [Managing containers][managing-containers]
 * [Working with card readers][working-with-card-readers]
