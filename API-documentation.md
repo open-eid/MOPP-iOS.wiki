@@ -59,6 +59,9 @@
     * [CdocInfo](#response_object_cdocinfo)
     * [Addressee](#response_object_addressee)
     * [CryptoDataFile](#response_object_cryptodatafile)
+    * [MoppLdapConfiguration](#response_object_moppldapconfiguration)
+    * [MoppLibConfiguration](#response_object_mopplibconfiguration)
+    
 
 <br><a name="mopplib_manager"></a></br>
 ### <span style="color:#006EB5">_MoppLib Manager_</span>
@@ -72,7 +75,7 @@ First-time setup and version info
 MoppLibManager.h, @interface MoppLibManager
 #### Syntax
 ```objectivec
-- (void)setupWithSuccess:(EmptySuccessBlock)success andFailure:(FailureBlock)failure usingTestDigiDocService:(BOOL)useTestDDS;
+- (void)setupWithSuccess:(VoidBlock)success andFailure:(FailureBlock)failure usingTestDigiDocService:(BOOL)useTestDDS andTSUrl:(NSString *)tsUrl withMoppConfiguration:(MoppLibConfiguration *)moppConfiguration;
 ```
 #### Parameters
 | Parameter | Type | Description
@@ -80,6 +83,8 @@ MoppLibManager.h, @interface MoppLibManager
 | success | [```EmptySuccessBlock```](#constants_blocks) | Called by the ```setupWithSuccess``` when setup is completed successfully
 | failure | [```FailureBlock```](#constants_blocks) | Called when something goes wrong with the setup
 | useTestDDS | ```BOOL``` | Set to ```YES``` when need to use Digidoc Test Service
+| andTSUrl | ```NSString``` | TS URL to use with Digidoc Service
+| moppConfiguration | ```MoppLibConfiguration``` | Central configuration to get data from
 #### Return value
 None
 #### Remarks
@@ -637,7 +642,7 @@ This method unblocks PIN2 code using PUK
 MoppLibCryptoActions.h, @interface MoppLibCryptoActions
 #### Syntax
 ```objectivec
-- (void)searchLdapData:(NSString *)identifier success:(LdapBlock)success failure:(FailureBlock)failure;
+- (void)searchLdapData:(NSString *)identifier success:(LdapBlock)success failure:(FailureBlock)failure configuration:(MoppLdapConfiguration *)moppLdapConfiguration;
 ```
 #### Parameters
 | Parameter | Type | Description
@@ -645,6 +650,7 @@ MoppLibCryptoActions.h, @interface MoppLibCryptoActions
 | identifier | ```NSString*``` | LDAP search request identifier
 | success | ```LdapBlock``` | Called on successful completion of action.
 | failure | ```FailureBlock``` | Block to be called when action fails. Includes error
+| moppLdapConfiguration | ```MoppLdapConfiguration``` | LDAP configuration from central configuration
 #### Return value
 None
 #### Remarks
@@ -825,7 +831,7 @@ MoppLibCardReaderManager.h, @interface MoppLibCardReaderManager
 #### Values
 | Name | Value | Description
 | ------ | ------ | ----
-| ReaderNotConnected | 0 | Supported readr is discovered
+| ReaderNotConnected | 0 | Supported reader is discovered
 | ReaderConnected | 1 | Reader is discovered and connection to it has been made
 | CardConnected | 2 | Card is inserted into the reader and powered on
 #### Remarks
@@ -849,7 +855,7 @@ typedef NS_ENUM(int, MoppLibSignatureStatus)
 | Warning | 1 | Signature is valid but has warnings. Container has a specific feature that usually has arisen accidentally when containers were created.
 | NonQSCD | 2 | The signature is not created by a QSCD
 | Invalid | 3 | Digital signature has been declared invalid
-| UnknownStatus | 4 | Programme was unable to check the validity of the signature at the given moment.
+| UnknownStatus | 4 | Program was unable to check the validity of the signature at the given moment.
 
 
 <br><a name="constants_errorcode"></a></br>
@@ -872,7 +878,7 @@ typedef NS_ENUM(NSUInteger, MoppLibErrorCode)
 | moppLibErrorIncorrectPinLength | 10008 | New pin is too short or too long
 | moppLibErrorPinTooEasy | 10009 | New pin is too easy
 | moppLibErrorPinContainsInvalidCharacters | 10010 | Pin contains invalid characters. Only numbers are allowed
-| moppLibErrorUrlSessionCanceled | 10012 | NSURLErrorCanceled occured when connecting to external service.
+| moppLibErrorUrlSessionCanceled | 10012 | NSURLErrorCanceled occurred when connecting to external service.
 | moppLibErrorXmlParsingError | 10013 | AEXMLDocument loadXml failed to parse data to XML.
 | MoppLibErrorDDSError | 10014 | DigiDoc Service error
 | moppLibErrorPinNotProvided | 10015 | User did not provide pin for action that required authentication
@@ -927,9 +933,9 @@ MoppLibCertificateData.h, @interface MoppLibCertificateData
 #### Properties
 | Name | Type | Description
 | ---- | ---- | ----
-| isValid | ```BOOL``` | ```YES``` if ceritifcate is valid, ```NO ``` otherwise
+| isValid | ```BOOL``` | ```YES``` if certificate is valid, ```NO ``` otherwise
 | expiryDate | ```NSDate*``` | Expiry date of certificate
-| organization | ```MoppLibCertOrganization``` | Organization of ceritifcate
+| organization | ```MoppLibCertOrganization``` | Organization of certificate
 #### MoppLibCertOrganization enum
 | Name | Value | Description
 | ---- | ----- | ----
@@ -984,7 +990,7 @@ MoppLibContainer.h, @interface MoppLibContainer
 ## MoppLibDataFile
 MoppLibDataFile.h, @interface MoppLibDataFile
 #### Properties
-| Name | Type | Descriptione
+| Name | Type | Description
 | ---- | ---- | ----
 | mediaType | ```NSString*``` | Media type of the data file
 | fieldId | ```NSString*``` | File ID of the data file
@@ -997,7 +1003,7 @@ MoppLibSignature.h, @interface MoppLibSignature
 #### Properties
 | Name | Type | Description
 | ---- | ---- | ----
-| subjectName | ```NSString*``` | Contains signer's fullname and personal identification code
+| subjectName | ```NSString*``` | Contains signer's full name and personal identification code
 | timestamp | ```NSDate*``` | Signature timestamp
 | status | ```MoppLibSignatureStatus``` | Signature status
 
@@ -1041,3 +1047,24 @@ CryptoDataFile.h, @interface CryptoDataFile
 | ---- | ---- | ----
 | filename | ```NSString*``` | Filename of data file
 | filePath | ```NSString*``` | File path of data file
+
+<br><a name="response_object_moppldapconfiguration"></a></br>
+## MoppLdapConfiguration
+MoppLdapConfiguration.h, @interface MoppLdapConfiguration
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ----
+| LDAPPERSONURL | ```NSString*``` | LDAP URL to search persons
+| LDAPCORPURL | ```NSString*``` | LDAP URL to search corporations
+
+<br><a name="response_object_mopplibconfiguration"></a></br>
+## MoppLibConfiguration
+MoppLibConfiguration.h, @interface MoppLibConfiguration
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ----
+| SIVAURL | ```NSString*``` | SiVa (Signature Verification) URL
+| TSLURL | ```NSString*``` | TSL (Trust Service Status List) URL
+| TSLCERTS | ```NSArray*``` | Array of ```NSString``` associated with TSL certificates (PEM or DER format)
+| TSAURL | ```NSString*``` | TSA (Time Stamping Authority) URL
+| OCSPISSUERS | ```NSDictionary*``` | Dictionary of ```NSString``` :  ```NSString``` associated with OCSP (Online Certificate Status Protocol) issuers

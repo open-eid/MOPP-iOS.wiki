@@ -20,5 +20,5 @@ Then call [setup](../wiki/API-documentation#manager_setup) method:
    NSLog(@"Setup is complete!");    
 } andFailure:^(NSError *error) {     
    NSLog(@"There was a problem with setup: %@", error);   
-} usingTestDigiDocService:NO];     
+} usingTestDigiDocService:NO andTSUrl:(NSString *) withMoppConfiguration:(MoppLibConfiguration *)];
 ```

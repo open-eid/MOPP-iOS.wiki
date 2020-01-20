@@ -6,7 +6,7 @@ For that use [searchLdapData](../wiki/API-documentation#crypto_actions_searchlda
 ```objectivec
 NSString *identifier = @"47101010033";
 MoppLibCryptoActions *sharedInstance = [MoppLibCryptoActions sharedInstance];
-[sharedInstance searchLdapData:identifier success:^(NSMutableArray *ldapResponse) {
+[sharedInstance searchLdapData:identifier success:^(NSMutableArray *ldapResponse) configuration:(MoppLdapConfiguration *)moppLdapConfiguration {
     Addressee* addressee = (Addressee *)ldapResponse[0];
     NSLog(@"Certificate: %@", addressee.cert);
     NSLog(@"Given name: %@", addressee.givenName);
@@ -64,7 +64,7 @@ To decrypt Cdoc container, use [decryptData](../wiki/API-documentation#crypto_ac
 NSString *cdocFullPath = @"path/to/file";
 NSString *pin1 = @"1234";
 MoppLibCryptoActions *sharedInstance = [MoppLibCryptoActions sharedInstance];
-[sharedInstance decryptData:cdocFullPath withPin1:pin1 success:^(NSMutableDictionary *decryptedData) {
+[sharedInstance decryptData:cdocFullPath withPin1:pin1 useECC:NO success:^(NSMutableDictionary *decryptedData) {
     for (NSString *filename in decryptedData) {
         NSLog(@"Filename: %@", filename);
         NSData *fileData = decryptedData[filename];

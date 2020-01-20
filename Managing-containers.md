@@ -50,8 +50,7 @@ There are two options for signing - with Mobile-ID or with physical ID-card. You
 
 ## Adding signature with physical ID-card
 For signing with physical ID-card, user must have a card reader, that they can connect to their device. <br></br>
-MoppLib currently supports two card readers:
-* [ACR3901U-S1](http://www.acs.com.hk/en/products/392/acr3901u-s1-secure-bluetooth%C2%AE-contact-card-reader/) 
+MoppLib currently supports one card reader:
 * [Feitian iR301](https://www.ftsafe.com/products/reader/iOS_Reader/Specification)
 
 In order to add a signature to the container with ID-card or acquiring ID-card information you must first start discovering supported card readers by using [startDiscoveringReaders](../wiki/API-documentation#readers_manager_start) method.<br></br>

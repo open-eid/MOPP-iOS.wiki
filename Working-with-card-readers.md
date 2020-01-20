@@ -3,8 +3,7 @@ Aside from signing documents with ID-card, you can use MoppLib to read data from
 Discovering and connecting supported card readers is coordinated by MoppLibCardReadersManager. [startDiscoveringReaders](../wiki/API-documentation#readers_manager_start)
 must be first called to start card readers discovery. Because discovering card readers might be battery-intensive operation, [stopDiscoveringReaders](../wiki/API-documentation#readers_manager_stop) should be called to stop the discovery.
 
-# Supported card readers
-* [ACR3901U-S1 Secure Bluetooth® Contact Card Reader](http://www.acs.com.hk/en/products/392/acr3901u-s1-secure-bluetooth%C2%AE-contact-card-reader/) 
+# Supported card reader
 * [Feitian iR301](https://www.ftsafe.com/products/reader/iOS_Reader/Specification)
 
 # Card reader status

@@ -1,7 +1,7 @@
 This wiki is about IOS application that allows user to sign/validate containers with Mobile-ID/ID-card or encrypt/decrypt with ID-card.
 Application uses MoppLib framework for cryptographic actions.
 # Architecture model:
-![Architecture](https://github.com/open-eid/MOPP-iOS/wiki/IOS_MOPP.png)
+![Architecture](https://github.com/open-eid/MOPP-iOS/wiki/iOS_MOPP.png)
 
 # What is MoppLib?
 MoppLib is an iOS framework, that enables signing/encrypting/decrypting documents in iOS applications and reading data from physical ID-card. It also supports signing with Mobile-ID
