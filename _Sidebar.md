@@ -14,3 +14,4 @@
 [working-with-card-readers]: ../wiki/Working-with-card-readers
 [crypto-actions]: ../wiki/Crypto-actions
 [api-documentation]: ../wiki/API-documentation
+[building-source-code-with-xcode]: ../wiki/Building-source-code-with-Xcode
