@@ -12,6 +12,11 @@ Once you have Homebrew and CocoaPods installed, you need to install swift-sh and
 &nbsp;&nbsp; 4.2. DEFAULT_CENTRAL_CONFIGURATION_UPDATE_INTERVAL = 7  
 &nbsp;&nbsp; 4.3. DEFAULT_CENTRAL_CONFIGURATION_TSL_URL = https://ec.europa.eu/tools/lotl/eu-lotl.xml  
 
+To validate signatures in offline mode, download latest TSL files:
+&nbsp;&nbsp; 1. https://ec.europa.eu/tools/lotl/eu-lotl.xml -> Rename to "eu-lotl.xml"  
+&nbsp;&nbsp; 2. https://sr.riik.ee/tsl/estonian-tsl.xml -> Rename to "EE.xml"  
+&nbsp;&nbsp; 3. Move these files to "MoppApp/MoppApp/tslFiles.bundle"
+
 In the future, when you pull updates from repo, you may need to repeat "pod install". This is necessary when there are changes to pod dependencies. When only pod version has changed, you may use "pod update" instead.
 
 Make sure you open project with **MoppApp.xcworkspace** after installing pod files. Use MoppApp target for building.

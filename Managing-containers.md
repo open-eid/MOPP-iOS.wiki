@@ -1,10 +1,10 @@
 # Creating container
 Before you can sign documents, you need to add them to a container. <br></br>
 Use [createContainer](../wiki/API-documentation#container_actions_create_container) method. 
-Make sure you include container name and .bdoc or .asice extension in container path.
+Make sure you include container name and .asice or .bdoc extension in container path.
 
 ```objectivec
-NSString *containerPath = @"path/to/container.bdoc";
+NSString *containerPath = @"path/to/container.asice";
 NSString *filePaths = @[@"path/to/file"];
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
 
@@ -20,7 +20,7 @@ Files can be added to existing container or removed, but only if container has n
 
 To add files to container use [addDataFilesToContainer](../wiki/API-documentation#container_actions_add_file) method:
 ```objectivec
-NSString *containerPath = @"path/to/container.bdoc";
+NSString *containerPath = @"path/to/container.asice";
 NSString *filePaths = @[@"path/to/file"];
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
 
@@ -33,7 +33,7 @@ MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstanc
 
 To remove files from container use [removeDataFileFromContainer](../wiki/API-documentation#container_actions_remove_file) method:
 ```objectivec
-NSString *containerPath = @"path/to/container.bdoc";
+NSString *containerPath = @"path/to/container.asice";
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
 
 [sharedInstance removeDataFileFromContainerWithPath:containerPath atIndex:1 success:^(MoppLibContainer *container) {
@@ -68,7 +68,7 @@ ID-card related methods can be used only when state [CardConnected](../wiki/API-
 To add signature with ID-card, use [addSignature](../wiki/API-documentation#container_actions_addsignature) method:
 
 ```objectivec
-NSString *containerPath = @"path/to/container.bdoc";
+NSString *containerPath = @"path/to/container.asice";
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
 
 [sharedInstance addSignature:containerPath controller:self success:^(MoppLibContainer *container, BOOL signatureWasAdded) {
@@ -84,7 +84,7 @@ For signing with Mobile-ID, you must provide some data about the person that is 
 To add signature with Mobile-ID use [mobileCreateSignatureWithContainer](../wiki/API-documentation#mobile_id_create_signature) method:
 
 ```objectivec
-NSString *containerPath = @"path/to/container.bdoc";
+NSString *containerPath = @"path/to/container.asice";
 NSString *number = @"+37255555555";
 NSString *idCode = @"47101010033";
 NSString *lang = @"EST";
@@ -121,7 +121,7 @@ To cancel Mobile-ID status polling use [cancelMobileSignatureStatusPolling](../w
 # Container contents
 MoppLibContainer object gives you basic information about contents of container. If you don't have MoppLibContainer object, you can let MoppLib to create it with method [openContainer](../wiki/API-documentation#container_actions_open_container) like this:
 ```objectivec
-NSString *containerPath = @"path/to/container.bdoc";
+NSString *containerPath = @"path/to/container.asice";
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
 
 [sharedInstance openContainerWithPath:containerPath success:^(MoppLibContainer *container) {
@@ -135,7 +135,7 @@ MoppLibContainer will give you a list of signatures and file attached to contain
 
 To extract data file from container and save it use [saveDataFile](../wiki/API-documentation#container_actions_savedatafile) method:
 ```objectivec
-NSString *containerPath = @"path/to/container.bdoc";
+NSString *containerPath = @"path/to/container.asice";
 NSString *filePath = @"path/to/file/in/container";
 NSString *savePath = @"path/where/to/save";
 MoppLibContainerActions *sharedInstance = [MoppLibContainerActions sharedInstance];
