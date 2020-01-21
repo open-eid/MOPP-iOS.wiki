@@ -48,7 +48,7 @@ Signatures can be added to containers only. Add all documents to container befor
 
 There are two options for signing - with Mobile-ID or with physical ID-card. You should let user choose between those two methods. MoppLib has separate methods for both cases.
 
-## Adding signature with physical ID-card
+## Adding signature with a physical ID-card
 For signing with physical ID-card, user must have a card reader, that they can connect to their device. <br></br>
 MoppLib currently supports one card reader:
 * [Feitian iR301](https://www.ftsafe.com/products/reader/iOS_Reader/Specification)
