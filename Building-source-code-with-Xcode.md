@@ -5,7 +5,7 @@ This project also uses **CocoaPods** for dependencies management. If you don't h
 Once you have Homebrew and CocoaPods installed, you need to install swift-sh and podfiles, that this project requires.
 
 1. In terminal navigate to MoppApp folder in project.
-2. Run command "brew install mxcl/made/swift-sh" to install Swift-sh
+2. Run command "brew install mxcl/made/swift-sh" to install [Swift-sh](https://github.com/mxcl/swift-sh)
 3. Run command "pod install".
 4. Open MoppApp.xcworkspace -> MoppApp -> Build Settings  
 &nbsp;&nbsp; 4.1. DEFAULT_CENTRAL_CONFIGURATION_URL = https://id.eesti.ee  
