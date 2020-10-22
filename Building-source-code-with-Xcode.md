@@ -2,6 +2,8 @@ This project needs **Homebrew** to be installed on user computer. If you don't h
 
 This project also uses **CocoaPods** for dependencies management. If you don't have CocoaPods installed in your machine, or are using older version of CocoaPods, you can install it in terminal by running command "sudo gem install cocoapods". For more information go to https://cocoapods.org/
 
+Project also includes **Firebase Crashlytics** integration. To setup Firebase Crashlytics, please follow Steps 1-3 on [Firebase Documentation](https://firebase.google.com/docs/ios/setup#create-firebase-project) webpage. GoogleServices-Info.plist file must be placed in XcodeRootProject/MoppApp folder.
+
 Once you have Homebrew and CocoaPods installed, you need to install swift-sh and podfiles, that this project requires.
 
 1. In terminal navigate to MoppApp folder in project.
