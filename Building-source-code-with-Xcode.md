@@ -22,3 +22,5 @@ Once you have Homebrew and CocoaPods installed, you need to install swift-sh and
 In the future, when you pull updates from repo, you may need to repeat "pod install". This is necessary when there are changes to pod dependencies. When only pod version has changed, you may use "pod update" instead.
 
 Make sure you open project with **MoppApp.xcworkspace** after installing pod files. Use MoppApp target for building.
+
+Lastly in order for the build to succeed your Apple developer account should be added **Riigi Infosüsteemi Amet** development team and the same account should be added to XCode
