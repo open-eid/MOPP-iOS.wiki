@@ -23,4 +23,7 @@ In the future, when you pull updates from repo, you may need to repeat "pod inst
 
 Make sure you open project with **MoppApp.xcworkspace** after installing pod files. Use MoppApp target for building.
 
-Lastly in order for the build to succeed your Apple developer account should be added **Riigi Infosüsteemi Amet** development team and the same account should be added to XCode
+Lastly in order for the build to succeed your Apple developer account should be added **Riigi Infosüsteemi Amet** development team and the same account should be added to XCode.
+
+> **NOTE**: A Workaround to build without being in the **Riigi Infosüsteemi Amet** development team is to give MoppApp targets
+> (MoppApp, MoppAppTestEnv, shareExtension) a unique bundle identifier
