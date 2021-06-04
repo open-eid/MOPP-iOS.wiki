@@ -60,7 +60,7 @@
 * Swift **5.4**
 * Xcode **12.5**
 * Internet access to external verification services
- * OCSP (Online Certificate Status Protocol) - http://ocsp.sk.ee
- * EU List of eIDAS Trusted Lists (LOTL) - https://ec.europa.eu/tools/lotl/eu-lotl.xml
- * EE Trusted list - https://sr.riik.ee/tsl/estonian-tsl.xml (other countries' TSL files can also be used to verify signatures. All countries' TSL file URLs can be found in EU List of eIDAS Trusted Lists (LOTL))
- * TSA (Time Stamping Authority) - http://tsa.sk.ee
+  * OCSP (Online Certificate Status Protocol) - http://ocsp.sk.ee
+  * EU List of eIDAS Trusted Lists (LOTL) - https://ec.europa.eu/tools/lotl/eu-lotl.xml
+  * EE Trusted list - https://sr.riik.ee/tsl/estonian-tsl.xml (other countries' TSL files can also be used to verify signatures. All countries' TSL file URLs can be found in EU List of eIDAS Trusted Lists (LOTL))
+  * TSA (Time Stamping Authority) - http://tsa.sk.ee
