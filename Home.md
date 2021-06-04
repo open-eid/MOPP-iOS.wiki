@@ -1,4 +1,4 @@
-This wiki is about IOS application that allows user to sign/validate containers with Mobile-ID/ID-card or encrypt/decrypt with ID-card.
+This wiki is about iOS application that allows user to sign/validate containers with Mobile-ID/Smart-ID/ID-card or encrypt/decrypt with ID-card.
 Application uses MoppLib framework for cryptographic actions.
 # Architecture model:
 ![Architecture](https://github.com/open-eid/MOPP-iOS/wiki/IOS_MOPP.png)
