@@ -754,47 +754,6 @@ None
 #### Remarks
 This method is used to parse and get info of CDOC container
 
-<br><a name="mobile_id"></a></br>
-### <span style="color:#006EB5">Mobile-ID Service</span>
-
-<br><a name="mobile_id_create_signature"></a></br>
-## mobileCreateSignatureWithContainer
-MoppLibService.h, @interface MoppLibService
-#### Syntax
-```objectivec
-- (void)mobileCreateSignatureWithContainer:(NSString *)containerPath idCode:(NSString *)idCode language:(NSString *)language phoneNumber:(NSString *)phoneNumber withCompletion:(MobileCreateSignatureResponseBlock)completion andStatus:(SignatureStatusBlock)signatureStatus;
-```
-#### Parameters
-| Parameter | Type | Description
-| ------ | ------ | ----
-| containerPath | ```NSString*``` | File path to existing container
-| idCode | ```NSString*``` | Personal identification code
-| language | ```NSString*``` | ISO language code
-| phoneNumber | ```NSString*``` | Phone number with country code
-| completion | [```MobileCreateSignatureResponseBlock```](#constants_blocks) | Called when container successfully signed using Mobile-ID
-| status | [```SignatureStatusBlock```](#constants_blocks) | Status code returned in Mobile-ID signing process;
-#### Return value
-None
-#### Remarks
-This is method is used to sign a container using Mobile-ID signing.
-Language parameter indicates in which language Mobile-ID challenge dialog in the phone is displayed.
-
-
-<br><a name="mobile_id_cancel_polling"></a></br>
-## cancelMobileSignatureStatusPolling
-MoppLibService.h, @interface MoppLibService
-#### Syntax
-```objectivec
-- (void)cancelMobileSignatureStatusPolling;
-```
-#### Parameters
-None
-#### Return value
-None
-#### Remarks
-This method cancels Mobile-ID signing process
-
-
 <br><a name="readers_manager"></a></br>
 ### <span style="color:#006EB5">Smart-card readers manager</span>
 
