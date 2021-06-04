@@ -1,4 +1,5 @@
-* ###### MoppLib API calls and types
+#### MoppLib / SkSigningLib API calls and types
+* #### MoppLib
     * [_MoppLib Manager_](#mopplib_manager)
         * [setup](#manager_setup)
         * [moppLibVersion](#manager_mopplibversion)
@@ -35,9 +36,6 @@
         * [encryptData](#crypto_actions_encryptdata)
         * [decryptData](#crypto_actions_decryptdata)
         * [parseCdocInfo](#crypto_actions_parsecdoc)
-    * [_Mobile-ID service_](#mobile_id)
-        * [mobileCreateSignature](#mobile_id_create_signature)
-        * [cancelMobileSignatureStatusPolling](#mobile_id_cancel_polling)
     * [_Smart-card Readers Manager_](#readers_manager)
         * [startDiscoveringReaders](#readers_manager_start)
         * [stopDiscoveringReaders](#readers_manager_stop)
@@ -61,6 +59,49 @@
     * [CryptoDataFile](#response_object_cryptodatafile)
     * [MoppLdapConfiguration](#response_object_moppldapconfiguration)
     * [MoppLibConfiguration](#response_object_mopplibconfiguration)
+
+#### SkSigningLib
+
+##### Mobile-ID
+* [Mobile-ID service](#mobile_id)
+    *  [RequestSignature](#mobileid_requestsignature)
+        * [getCertificate](#mobileid_getcertificate)
+    *  [Session](#mobileid_session)
+        * [getSession](#mobileid_getsession)
+        * [getSessionStatus](#mobileid_getsessionstatus)
+    * [Validate signature](#mobileid_validatesignature) (****MoppLib****)
+        * [isSignatureValid](#mobileid_issignaturevalid)
+  
+
+##### Smart-ID
+* [Smart-ID service](#smart_id)
+    *    [getCertificate](#smartid_getcertificate)
+        *  [getSignature](#smartid_getsignature)
+        *  [getSessionStatus](#smartid_getsessionstatus)
+    * [Validate signature](#smartid_validatesignature) (****MoppLib****)
+        *  [isSignatureValid](#smartid_issignaturevalid)
+
+*  [Constants and types](#sksigninglib_constants)
+    * [Block type definitions](#sksigninglib_constants_blocks)
+*  [Request objects](#sksigninglib_request_objects)
+    * [CertificateRequestParameters](#certificate_request_parameters)
+    * [SessionRequestParameters](#session_request_parameters)
+    *  [enum PollingProcess](#pollingprocess_request)
+    * [SessionStatusRequestParameters](#certificate_request_parameters)
+    *  [SIDCertificateRequestParameters](#sid_certificate_request_parameters)
+    *  [SIDSignatureRequestParameters](#sid_signature_request_parameters)
+    *  [SIDSignatureRequestParametersProperties](#sid_signature_request_parameters_properties)
+*  [Response objects](#sksigninglib_response_objects)
+    *  [CertificateResponse](#certificate_response_parameters)
+    *  [SessionResponse](#session_response_parameters)
+    *  [SessionStatusResponse](#sessionstatus_response_parameters)
+    *  [SessionResponseSignature](#session_response_signature_parameters)
+    * [SIDSessionResponse](#sid_session_response)
+    * [SIDSessionStatusResponse](#sid_session_status_response)
+    * [SIDSessionStatusResponseResult](#sid_session_status_response_result)
+    * [SIDSessionStatusResponseSignature](#sid_session_status_response_signature)
+    * [SIDSessionStatusResponseCertificate](#sid_session_status_response_certificate)
+    * [enum SigningError](#constants_errorcode)
     
 
 <br><a name="mopplib_manager"></a></br>
@@ -1068,3 +1109,479 @@ MoppLibConfiguration.h, @interface MoppLibConfiguration
 | TSLCERTS | ```NSArray*``` | Array of ```NSString``` associated with TSL certificates (PEM or DER format)
 | TSAURL | ```NSString*``` | TSA (Time Stamping Authority) URL
 | OCSPISSUERS | ```NSDictionary*``` | Dictionary of ```NSString``` :  ```NSString``` associated with OCSP (Online Certificate Status Protocol) issuers
+
+
+<br><a name="mobile_id"></a></br>
+### <span style="color:#006EB5">Mobile-ID</span>
+
+Mobile-ID service now uses the [Mobile-ID REST API](https://github.com/SK-EID/MID) and has been moved to "**SkSigningLib**" package. The package is written in **Swift** programming language. The following examples are in Swift language.
+
+<br><a name="mobileid_requestsignature"></a></br>
+## RequestSignature
+Requests signature for Mobile-ID
+
+<br><a name="mobileid_getcertificate"></a></br>
+### getCertificate
+RequestSignature.swift, protocol CertificateRequest
+#### Syntax
+```swift
+func getCertificate(baseUrl: String, requestParameters: CertificateRequestParameters, trustedCertificates: [String]?, completionHandler: @escaping (Result<CertificateResponse, SigningError>) -> Void)
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ------ |
+| baseUrl | ```String``` | The base URL for Mobile-ID. Path "/certificate" will be added to the base URL.
+| requestParameters | [```CertificateRequestParameters```](#sksigninglib_constants_blocks) | Parameters that are sent to the service.
+| completionHandler | [```Result<CertificateResponse, SigningError>```](#sksigninglib_constants_blocks) | Callback handling on request response.
+#### Return value
+None
+#### Remarks
+This is method is used to get certificate for signing with Mobile-ID.
+
+<br><a name="mobileid_session"></a></br>
+## Session
+Gets the session ID and polls session status
+
+<br><a name="mobileid_getsession"></a></br>
+### getSession
+Session.swift, protocol SessionRequest
+#### Syntax
+```swift
+func getSession(baseUrl: String, requestParameters: SessionRequestParameters, trustedCertificates: [String]?, completionHandler: @escaping (Result<SessionResponse, SigningError>) -> Void)
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ------ |
+| baseUrl | ```String``` | The base URL for Mobile-ID. Path "/signature" will be added to the base URL.
+| requestParameters | [```SessionRequestParameters```](#sksigninglib_constants_blocks) | Parameters that are sent to the service.
+| completionHandler | [```Result<SessionResponse, SigningError>```](#sksigninglib_constants_blocks) | Callback handling on request response.
+#### Return value
+None
+#### Remarks
+This is method is used to get session ID for signing with Mobile-ID. Session ID is used to poll session status.
+
+<br><a name="mobileid_getsessionstatus"></a></br>
+### getSessionStatus
+Session.swift, protocol SessionRequest
+#### Syntax
+```swift
+func getSessionStatus(baseUrl: String, process: PollingProcess, requestParameters: SessionStatusRequestParameters, trustedCertificates: [String]?, completionHandler: @escaping (Result<SessionStatusResponse, SigningError>) -> Void)
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ------ |
+| baseUrl | ```String``` | The base URL for Mobile-ID. Path "/signature/session/{sessionId}?timeoutMs={timeoutMs}" will be added to the base URL. Values are taken from requestParameters.
+| process | [```PollingProcess```](#sksigninglib_constants_blocks) | Determines if session is for authentication or signing.
+| requestParameters | [```SessionRequestParameters```](#sksigninglib_constants_blocks) | Parameters that are used in URL.
+| completionHandler | [```Result<SessionStatusResponse, SigningError>```](#sksigninglib_constants_blocks) | Callback handling on request response.
+#### Return value
+None
+#### Remarks
+This is method is used to poll as long as Mobile-ID signing service responds.
+
+<br><a name="mobileid_validatesignature"></a></br>
+## Validate signature (MoppLib)
+Validate signature after successful Mobile-ID response. **MoppLib** framework must be used.
+
+<br><a name="mobileid_issignaturevalid"></a></br>
+### isSignatureValid
+MoppLibManager.h, @interface MoppLibManager
+#### Syntax
+```objectivec
++ (void)isSignatureValid:(NSString *)cert signatureValue:(NSString *)signatureValue success:(BoolBlock)success failure:(FailureBlock)failure;
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ---- |
+| cert | ```NSString*``` | Certificate in base64 format
+| signatureValue | ```NSString*``` | Signature value from Mobile-ID successful response
+| success | [```BoolBlock```](#constants_blocks) | ```YES``` if validation is successful, ```NO ``` otherwise
+| failure | [```FailureBlock```](#constants_blocks) | Called when validating signature fails
+#### Return value
+None
+#### Remarks
+This method validates Mobile-ID signature
+
+
+
+<br><a name="smart_id"></a></br>
+### <span style="color:#006EB5">Smart-ID</span>
+
+Smart-ID service uses the [Smart-ID REST API](https://github.com/SK-EID/smart-id-documentation) and has been implemented in "**SkSigningLib**" package. The package is written in **Swift** programming language. The following examples are in Swift language.
+
+<br><a name="smartid_getcertificate"></a></br>
+## getCertificate
+Requests certificate for Smart-ID
+
+SIDRequest.swift, protocol SIDRequestProtocol
+#### Syntax
+```swift
+func getCertificate(baseUrl: String, country: String, nationalIdentityNumber: String, requestParameters: SIDCertificateRequestParameters, trustedCertificates: [String]?, completionHandler: @escaping (Result<SIDSessionResponse, SigningError>) -> Void)
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ------ |
+| baseUrl | ```String``` | The base URL for Smart-ID. Path "/certificate/pno/{country}/{nationalIdentityNumber}" will be added to the base URL.
+| country | ```String``` | User country
+| nationalIdentityNumber | ```String``` | User personal code
+| requestParameters | [```SIDCertificateRequestParameters```](#sksigninglib_constants_blocks) | Parameters that are sent to the service.
+| trustedCertificates | ```[String]?``` | Certificates to trust
+| completionHandler | [```Result<SIDSessionResponse, SigningError>```](#sksigninglib_constants_blocks) | Callback handling on request response.
+#### Return value
+None
+#### Remarks
+This is method is used to get certificate and session ID for signing with Smart-ID.
+
+<br><a name="smartid_getsignature"></a></br>
+## getSignature
+Requests signature for Smart-ID
+
+SIDRequest.swift, protocol SIDRequestProtocol
+#### Syntax
+```swift
+func getSignature(baseUrl: String, documentNumber: String, requestParameters: SIDSignatureRequestParameters, trustedCertificates: [String]?, completionHandler: @escaping (Result<SIDSessionResponse, SigningError>) -> Void)
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ------ |
+| baseUrl | ```String``` | The base URL for Smart-ID. Path "/certificate/pno/{country}/{nationalIdentityNumber}" will be added to the base URL.
+| documentNumber | ```String``` | User country
+| requestParameters | [```SIDCertificateRequestParameters```](#sksigninglib_constants_blocks) | Parameters that are sent to the service.
+| trustedCertificates | ```[String]?``` | Certificates to trust
+| completionHandler | [```Result<SIDSessionResponse, SigningError>```](#sksigninglib_constants_blocks) | Callback handling on request response.
+#### Return value
+None
+#### Remarks
+This is method is used to get session ID for signing with Smart-ID.
+
+<br><a name="smartid_getsessionstatus"></a></br>
+## getSessionStatus
+Requests session status and response for Smart-ID
+
+SIDRequest.swift, protocol SIDRequestProtocol
+#### Syntax
+```swift
+func getSessionStatus(baseUrl: String, sessionId: String, timeoutMs: Int?, trustedCertificates: [String]?, completionHandler: @escaping (Result<SIDSessionStatusResponse, SigningError>) -> Void)
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ------ |
+| baseUrl | ```String``` | The base URL for Smart-ID. Path "/certificate/pno/{country}/{nationalIdentityNumber}" will be added to the base URL
+| sessionId | ```String``` | Session ID retrieved from signature response
+| timeoutMs | ```Int?``` | Timeout interval to poll session status (milliseconds)
+| trustedCertificates | ```[String]?``` | Certificates to trust
+| completionHandler | [```Result<SIDSessionStatusResponse, SigningError>```](#sksigninglib_constants_blocks) | Callback handling on request response.
+#### Return value
+None
+#### Remarks
+This is method is used to poll as long as Smart-ID signing service responds.
+
+<br><a name="smartid_validatesignature"></a></br>
+## Validate signature (MoppLib)
+Validate signature after successful Smart-ID response. **MoppLib** framework must be used.
+
+<br><a name="smartid_issignaturevalid"></a></br>
+### isSignatureValid
+MoppLibManager.h, @interface MoppLibManager
+#### Syntax
+```objectivec
++ (void)isSignatureValid:(NSString *)cert signatureValue:(NSString *)signatureValue success:(BoolBlock)success failure:(FailureBlock)failure;
+```
+#### Parameters
+| Parameter | Type | Description
+| ------ | ------ | ---- |
+| cert | ```NSString*``` | Certificate in base64 format
+| signatureValue | ```NSString*``` | Signature value from Smart-ID successful response
+| success | [```BoolBlock```](#constants_blocks) | ```YES``` if validation is successful, ```NO ``` otherwise
+| failure | [```FailureBlock```](#constants_blocks) | Called when validating signature fails
+#### Return value
+None
+#### Remarks
+This method validates Smart-ID signature
+
+
+
+
+
+
+<br><a name="sksigninglib_constants"></a></br>
+### <span style="color:#006EB5">Constants and types</span>
+
+<br><a name="sksigninglib_constants_blocks"></a></br>
+## Block type definitions
+
+| Type | Description
+| ------ | ------ |
+| CertificateRequestParameters | Object needed to send to Mobile-ID service to request user certificate
+| CertificateResponse | Certificate will be returned on successful response
+| SessionRequestParameters | Object needed to send to Mobile-ID service to request session ID
+| SessionResponse | Session ID will be returned on successful response
+| PollingProcess | Determines if polling authentication or signing request
+| SessionStatusRequestParameters | Object needed to send to Mobile-ID service to request session status
+| SessionStatusResponse | Returns session signature on successful response
+| SIDCertificateRequestParameters | Object needed to send to Smart-ID service to request session ID
+| SIDSessionResponse | Returns session ID on successful response
+| SIDSignatureRequestParameters | Relying party UUID and relying party name that are sent to Smart-ID service
+| SIDSessionStatusResponse | Returns session signature on successful response
+| SigningError | Object returned on operation failure
+
+
+
+
+<br><a name="sksigninglib_request_objects"></a></br>
+## <span style="color:#006EB5">Request objects</span>
+SkSigningLib request objects
+
+<br><a name="certificate_request_parameters"></a></br>
+## CertificateRequestParameters
+CertificateRequestParameters.swift, struct CertificateRequestParameters
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ---- |
+| relyingPartyUUID | ```String``` | Relying party UUID
+| relyingPartyName | ```String``` | Relying party name
+| phoneNumber | ```String``` | Phone number
+| nationalIdentityNumber | ```String``` | Personal code
+
+
+<br><a name="session_request_parameters"></a></br>
+## SessionRequestParameters
+SessionRequestParameters.swift, struct SessionRequestParameters
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ---- |
+| relyingPartyName | ```String``` | Relying party name
+| relyingPartyUUID | ```String``` | Relying party UUID
+| phoneNumber | ```String``` | Phone number
+| nationalIdentityNumber | ```String``` | Personal code
+| hash | ```String``` | Hash to be sent to Mobile-ID service
+| hashType | ```String``` | Hash type (eg. SHA256)
+| language | ```String``` | Language (eg. EST)
+| displayText | ```String?``` | Text to display on user's phone
+| displayTextFormat | ```String?``` | Display format (eg. GSM-7)
+
+<br><a name="pollingprocess_request"></a></br>
+## enum PollingProcess
+RequestMethod.swift
+#### Syntax
+```swift
+PollingProcess.SIGNING
+```
+#### Entries
+| Name  | Description
+| ---- | ---- |
+| AUTHENTICATION | Poll for authentication (not supported)
+| SIGNING | Poll for signing
+
+<br><a name="certificate_request_parameters"></a></br>
+## SessionStatusRequestParameters
+SessionStatusRequestParameters.swift, struct SessionStatusRequestParameters
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ---- |
+| sessionId | ```String``` | Session ID retrieved from session request
+| timeoutMs | ```String``` | Timeout interval to poll session status (milliseconds)
+
+<br><a name="sid_certificate_request_parameters"></a></br>
+## SIDCertificateRequestParameters
+SIDCertificateRequestParameters.swift, struct SIDCertificateRequestParameters
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ---- |
+| relyingPartyName | ```String``` | Relying party name
+| relyingPartyUUID | ```String``` | Relying party UUID
+
+<br><a name="sid_signature_request_parameters"></a></br>
+## SIDSignatureRequestParameters
+SIDSignatureRequestParameters.swift, struct SIDSignatureRequestParameters
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ---- |
+| relyingPartyName | ```String``` | Relying party name
+| relyingPartyUUID | ```String``` | Relying party UUID
+| hash | ```String``` | Hash to be sent to Smart-ID service
+| hashType | ```String``` |  Hash type (eg. SHA256)
+| displayText | ```String?``` | Text to display on user's phone
+| requestProperties | ```SIDSignatureRequestParametersProperties?``` | Relying party UUID
+
+<br><a name="sid_signature_request_parameters_properties"></a></br>
+## SIDSignatureRequestParametersProperties
+SIDSignatureRequestParameters.swift, struct SIDSignatureRequestParametersProperties
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ---- |
+| vcChoice | ```String``` | Verification code choice
+
+
+<br><a name="sksigninglib_response_objects"></a></br>
+## <span style="color:#006EB5">Response objects</span>
+SkSigningLib response objects
+
+<br><a name="certificate_response_parameters"></a></br>
+## CertificateResponse
+CertificateResponse.swift, struct CertificateResponse
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ---- |
+| result | ```ResponseResult?``` | ```OK``` if certificate is valid, ```NOT_FOUND ``` or ```NOT_ACTIVE ``` otherwise
+| cert | ```String?``` | Certificate in base64 if response is successful
+| time | ```String?``` | Request time if response is successful
+| traceId | ```String?``` | Trace ID if response is successful
+| error | ```String?``` | Error description if response is unsuccessful
+#### ResponseResult enum
+| Name | Description
+| ---- | ----- | ---- |
+| OK | Result is successful
+| NOT_FOUND |  Mobile-ID account not found
+| NOT_ACTIVE | Mobile-ID account not active
+
+<br><a name="session_response_parameters"></a></br>
+## SessionResponse
+SessionResponse.swift, struct SessionResponse
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ---- |
+| sessionID | ```String?``` | Session ID will be returned if response is successful
+| time | ```String?``` | Request time if response is successful
+| traceId | ```String?``` | Trace ID if response is successful
+| error | ```String?``` | Error description if response is unsuccessful
+
+<br><a name="sessionstatus_response_parameters"></a></br>
+## SessionStatusResponse
+SessionStatusResponse.swift, struct SessionStatusResponse
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ---- |
+| state | ```SessionResponseState``` | Determines if session is running or has completed
+| result | ```SessionResultCode?``` | Session result. ```OK``` on successful response 
+| signature | ```SessionResponseSignature?``` | Returned signature value
+| cert | ```String?``` | Certificate in base64 if response is successful
+| time | ```String?``` | Request time if response is successful
+| traceId | ```String?``` | Trace ID if response is successful
+| error | ```String?``` | Error description if response is unsuccessful
+#### SessionResponseState enum
+| Name | Description
+| ---- | ----- |
+| RUNNING | Session is still processing
+| COMPLETE | Session processing has finished
+#### SessionResultCode enum
+| Name | Description
+| ---- | ----- |
+| OK | Session result successful
+| TIMEOUT | Session has timed out
+| NOT_MID_CLIENT | Account does not have Mobile-ID
+| USER_CANCELLED | User has cancelled signing process
+| SIGNATURE_HASH_MISMATCH | Signature hash mismatched
+| PHONE_ABSENT | SIM card is not available
+| DELIVERY_ERROR | Error when sending SMS
+| SIM_ERROR | Invalid response from SIM card
+
+<br><a name="session_response_signature_parameters"></a></br>
+## SessionResponseSignature
+SessionResponseSignature.swift, struct SessionResponseSignature
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ---- |
+| value | ```String``` | Signature value
+| algorithm | ```String``` | Signature algorithm
+
+<br><a name="sid_session_response"></a></br>
+## SIDSessionResponse
+SIDSessionResponse.swift, struct SIDSessionResponse
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ---- |
+| sessionID | ```String``` | Session ID to poll for status
+
+<br><a name="sid_session_status_response"></a></br>
+## SIDSessionStatusResponse
+SIDSessionStatusResponse.swift, struct SIDSessionStatusResponse
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ---- |
+| state | ```SIDSessionStatusResponseState``` | Determines if session is running or has completed
+| result | ```SIDSessionStatusResponseResult?``` | Session result. ```OK``` on successful response with documentNumber
+| signature | ```SIDSessionStatusResponseSignature?``` | Returned signature value
+| cert | ```SIDSessionStatusResponseCertificate?``` | Returned certificate value with level
+
+<br><a name="sid_session_status_response_result"></a></br>
+## SIDSessionStatusResponseResult
+SIDSessionStatusResponse.swift, struct SIDSessionStatusResponseResult
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ----
+| endResult | ```SIDSessionStatusResponseState``` | Returned session status. ```OK``` for successful response
+| documentNumber | ```SIDSessionStatusResponseResult?``` | User document number
+#### SIDSessionStatusResponseCode enum
+| Name | Description
+| ---- | ----- |
+| OK | Successful response
+| USER_REFUSED | User refused to continue
+| TIMEOUT | Session has timed out
+| DOCUMENT_UNUSABLE | Unknown error
+| WRONG_VC | Incorrect verification code choice
+
+<br><a name="sid_session_status_response_signature"></a></br>
+## SIDSessionStatusResponseSignature
+SIDSessionStatusResponse.swift, struct SIDSessionStatusResponseSignature
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ----
+| value | ```String``` | Signature value
+| algorithm | ```String``` | Signature algorithm
+
+<br><a name="sid_session_status_response_certificate"></a></br>
+## SIDSessionStatusResponseCertificate
+SIDSessionStatusResponse.swift, struct SIDSessionStatusResponseCertificate
+#### Properties
+| Name | Type | Description
+| ---- | ---- | ----
+| value | ```String``` | Certificate value
+| certificateLevel | ```String``` | Certificate level
+
+
+<br><a name="constants_errorcode"></a></br>
+## enum SigningError
+SigningError.swift
+#### Syntax
+```swift
+SigningError.generalError
+```
+#### Entries
+| Name | Description
+| ------ | ---- |
+| invalidURL | URL is not valid
+| noResponseError | No response, no Internet connection
+| generalError | General error
+| generalSignatureAddingError | Error when adding signature to container
+| invalidSSLCert | SSL certificate is invalid
+| notFound | Account not found
+| notActive | Account not active
+| parameterNameNull | Required parameter is empty
+| userAuthorizationFailed | Failed to authorize user
+| methodNotAllowed | Method not allowed response error
+| internalError | Internal error on server side
+| hashLengthInvalid | Invalid hash length
+| hashEncodingInvalid | Invalid hash encoding
+| sessionIdMissing | Session ID missing
+| sessionIdNotFound | Session ID not found
+| exceededUnsuccessfulRequests | Too many unsuccessful requests
+| timeout | Session status timeout
+| notMidClient | Not a Mobile-ID client
+| userCancelled | User cancelled request
+| signatureHashMismatch | Signature hash mismatch
+| phoneAbsent | SIM is not available
+| deliveryError | Unable to send SMS
+| simError | Invalid response from SIM card
+| tooManyRequests | Too many requests (Rate limiting)
+| midInvalidAccessRights | Invalid relying party UUID for Mobile-ID
+| sidInvalidAccessRights | Invalid relying party UUID for Smart-ID
+| ocspInvalidTimeSlot | Invalid OCSP time slot
+| certificateRevoked | Account certificate has been revoked
+| wrongVC | Incorrect verification code choice
+| documentUnusable | Unknown error
+| notQualified | Invalid qualification
+| oldApi | API too old
+| sidTimeout | Smart-ID timeout error
+| forbidden | Wrong country with RPUUID
+| accountNotFound | Smart-ID account not found
