@@ -5,7 +5,14 @@
 * Download the latest [release](https://github.com/open-eid/MOPP-iOS/releases)
 * See the [contributing guide](https://github.com/open-eid/org/blob/master/CONTRIBUTING.md). Your contribution and pull requests are more than welcome
 
-# ASiC-E (Associated Signature Container Extended) container format
+## URL Scheme
+RIA DigiDoc supports [custom URL scheme](https://developer.apple.com/documentation/xcode/defining-a-custom-url-scheme-for-your-app). To open a file from web, add the  ```digidoc``` scheme in front of the web link.
+Example:
+```digidoc://https://www.example.com/example.pdf```
+> **NOTE**: RIA DigiDoc only supports links with "**https**" protocol
+
+# Formats
+## ASiC-E (Associated Signature Container Extended) container format
 * Has **.asice** or **.sce** extension.
 * This format is default format since 2019.
 * ASIC-E containers are in compliance with EU standards.
@@ -16,7 +23,7 @@
 * **.asice** or **.sce** file is in fact a ZIP container with the signed files, the signatures and the protocol control information and can basically be opened by any program that recognizes the ZIP format.
 * It is recommended not to use special characters in the data file’s name, i.e. it is suggested to use only the characters that are categorized as “unreserved” according to RFC3986 (http://tools.ietf.org/html/rfc3986).
 
-# BDOC (Estonian specific implementation of Associated Signature Container Extended) container format
+## BDOC (Estonian specific implementation of Associated Signature Container Extended) container format
 * Has **.bdoc** extension
 * BDOC is a digital signature format developed in 2014 to replace the old, DDOC (DigiDoc) digital signature format.
 * This format has been used as a default digital signature format in Estonia since 2015 until end of 2018.
@@ -28,7 +35,7 @@
 * **.bdoc** file is in fact a ZIP container with the signed files, the signatures and the protocol control information and can basically be opened by any program that recognizes the ZIP format.
 * It is recommended not to use special characters in the data file’s name, i.e. it is suggested to use only the characters that are categorized as “unreserved” according to RFC3986 (http://tools.ietf.org/html/rfc3986).
 
-# ASiC-S (ASiC-E - Associated Signature Container Simple) container format
+## ASiC-S (ASiC-E - Associated Signature Container Simple) container format
 * Has **.asics** or **.scs** extension
 * Container associates one data file with either:
   - one signature file containing one or more detached digital signature(s) that apply to it; or
@@ -36,7 +43,7 @@
 * This format is used for timestamping the old DDOC containers in order to prove the inviolability of documents.
 * Signing not supported on RIA DigiDoc iOS app
 
-# DDOC container format
+## DDOC container format
 * Has **.ddoc** extension
 * An old DigiDoc digital signature format
 * Since year 2015 it's recommended not to sign documents in the DDOC format
@@ -60,7 +67,15 @@
 * Swift **5.4**
 * Xcode **12.5**
 * Internet access to external verification services
-  * OCSP (Online Certificate Status Protocol) - http://ocsp.sk.ee
+  * OCSP (Online Certificate Status Protocol) - http://ocsp.sk.ee, http://aia.sk.ee/esteid2018 and http://aia.sk.ee/eid2016
   * EU List of eIDAS Trusted Lists (LOTL) - https://ec.europa.eu/tools/lotl/eu-lotl.xml
   * EE Trusted list - https://sr.riik.ee/tsl/estonian-tsl.xml (other countries' TSL files can also be used to verify signatures. All countries' TSL file URLs can be found in EU List of eIDAS Trusted Lists (LOTL))
   * TSA (Time Stamping Authority) - http://tsa.sk.ee
+  * Central configuration management - https://id.eesti.ee/config.json
+  * Time-stamping service -  http://dd-at.ria.ee/tsa
+  * Mobile-ID service - https://dd-mid.ria.ee/mid-api
+  * Smart-ID service - https://dd-sid.ria.ee/v1
+  * SiVa – Signature validation service - https://siva.eesti.ee/V3/validate
+  * LDAP (Searching for certificates in LDAP catalogue) - ldap.sk.ee port 389
+  * LDAP (Searching for institutions’ certificates in LDAP catalogue) - ldaps://k3.ldap.sk.ee port 636
+  * LDAP (Searching for individuals’ certificates in LDAP catalogue) - ldaps://esteid.ldap.sk.ee port 636

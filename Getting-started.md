@@ -22,3 +22,15 @@ Then call [setup](../wiki/API-documentation#manager_setup) method:
    NSLog(@"There was a problem with setup: %@", error);   
 } usingTestDigiDocService:NO andTSUrl:(NSString *) withMoppConfiguration:(MoppLibConfiguration *)];
 ```
+
+# Getting SkSigningLib framework
+You can find build under [releases](https://github.com/open-eid/MOPP-iOS/releases). Just download SkSigningLib.framework.zip, unpack it and you're ready to go!
+
+
+# Adding SkSigningLib framework to your project
+1. Download latest version of framework if you haven't done so yet, and unpack it.
+2. Drag and drop framework to you project in Xcode.
+3. In **Build Settings**, set **Always Embed Swift Standard Libraries** to **YES**
+4. In **Build Settings**, set **Enable Bitcode** to **NO**
+
+You can now use the framework to sign with  [Mobile-ID](../wiki/API-documentation#mobile_id)  and [Smart-ID](../wiki/API-documentation#smart_id)

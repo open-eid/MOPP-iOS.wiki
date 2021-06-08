@@ -624,7 +624,7 @@ MoppLibPinActions.h, @interface MoppLibPinActions
 #### Parameters
 | Parameter | Type | Description
 | ------ | ------ | ----
-| newPin1 | ```NSString*``` | New PIN1 code
+| newPin2 | ```NSString*``` | New PIN2 code
 | puk | ```NSString*``` | PUK code
 | success | [```SuccessBlock```](#constants_blocks) | Called when PIN2 is successfully changed
 | failure | [```FailureBlock```](#constants_blocks) | Called when PIN2 changing failed
@@ -941,9 +941,10 @@ MoppLibCertificateData.h, @interface MoppLibCertificateData
 | ---- | ----- | ----
 | IDCard | 0 | ID-card
 | MobileID | 1 |  Mobile-ID
-| DigiID | 2 | Digi-ID
-| EResident | 3 | E-resident
-| Unknown | 4 | Unknown
+| SmartID | 2 |  Smart-ID
+| DigiID | 3 | Digi-ID
+| EResident | 4 | E-resident
+| Unknown | 5 | Unknown
 
 <br><a name="response_object_personaldata"></a></br>
 ## MoppLibPersonalData
@@ -1095,7 +1096,7 @@ func getCertificate(baseUrl: String, requestParameters: CertificateRequestParame
 #### Return value
 None
 #### Remarks
-This is method is used to get certificate for signing with Mobile-ID.
+This method is used to get certificate for signing with Mobile-ID.
 
 <br><a name="mobileid_session"></a></br>
 ## Session
@@ -1117,7 +1118,7 @@ func getSession(baseUrl: String, requestParameters: SessionRequestParameters, tr
 #### Return value
 None
 #### Remarks
-This is method is used to get session ID for signing with Mobile-ID. Session ID is used to poll session status.
+This method is used to get session ID for signing with Mobile-ID. Session ID is used to poll session status.
 
 <br><a name="mobileid_getsessionstatus"></a></br>
 ### getSessionStatus
@@ -1136,7 +1137,7 @@ func getSessionStatus(baseUrl: String, process: PollingProcess, requestParameter
 #### Return value
 None
 #### Remarks
-This is method is used to poll as long as Mobile-ID signing service responds.
+This method is used to poll as long as Mobile-ID signing service responds.
 
 <br><a name="mobileid_validatesignature"></a></br>
 ## Validate signature (MoppLib)
@@ -1189,7 +1190,7 @@ func getCertificate(baseUrl: String, country: String, nationalIdentityNumber: St
 #### Return value
 None
 #### Remarks
-This is method is used to get certificate and session ID for signing with Smart-ID.
+This method is used to get certificate and session ID for signing with Smart-ID.
 
 <br><a name="smartid_getsignature"></a></br>
 ## getSignature
@@ -1211,7 +1212,7 @@ func getSignature(baseUrl: String, documentNumber: String, requestParameters: SI
 #### Return value
 None
 #### Remarks
-This is method is used to get session ID for signing with Smart-ID.
+This method is used to get session ID for signing with Smart-ID.
 
 <br><a name="smartid_getsessionstatus"></a></br>
 ## getSessionStatus
@@ -1233,7 +1234,7 @@ func getSessionStatus(baseUrl: String, sessionId: String, timeoutMs: Int?, trust
 #### Return value
 None
 #### Remarks
-This is method is used to poll as long as Smart-ID signing service responds.
+This method is used to poll as long as Smart-ID signing service responds.
 
 <br><a name="smartid_validatesignature"></a></br>
 ## Validate signature (MoppLib)
