@@ -96,22 +96,16 @@ import SkSigningLib
 
 let baseUrl: String = "https://dd-mid.ria.ee/mid-api"
 let uuid: String = "00000000-0000-0000-0000-000000000000"
+let relyingPartyName: String = "My Service"
 let phoneNumber = "+37255555555"
 let nationalIdentityNumber = "47101010033"
 let trustedCertificates: [String] = [] // For certificate pinning
 
-func getCertificate(baseUrl: String, uuid: String, phoneNumber: String, nationalIdentityNumber: String, trustedCertificates: [String]?, completionHandler: @escaping (Result<CertificateResponse, SigningError>) -> Void) -> Void {
-    do {
-        _ = try RequestSignature.shared.getCertificate(baseUrl: baseUrl, requestParameters: CertificateRequestParameters(relyingPartyUUID: uuid, relyingPartyName: kRelyingPartyName, phoneNumber: phoneNumber, nationalIdentityNumber: nationalIdentityNumber), trustedCertificates: trustedCertificates) { (result) in
-            
-            switch result {
-            case .success(let response):
-                // Certificate received successfully
-            case .failure(let error):
-                // Failed with error
-            }
-        }
-    } catch let error {
+RequestSignature.shared.getCertificate(baseUrl: baseUrl, requestParameters: CertificateRequestParameters(relyingPartyUUID: uuid, relyingPartyName: relyingPartyName, phoneNumber: phoneNumber, nationalIdentityNumber: nationalIdentityNumber), trustedCertificates: trustedCertificates) { (result) in
+    switch result {
+    case .success(let response):
+        // Certificate received successfully
+    case .failure(let error):
         // Failed with error
     }
 }
@@ -132,24 +126,17 @@ let uuid: String = "00000000-0000-0000-0000-000000000000"
 let phoneNumber = "+37255555555"
 let nationalIdentityNumber = "47101010033"
 let hash: String = "aGFzaA=="
-let hashType: String = "SHA256" // Eg. SHA256
+let hashType: String = "SHA256" // Eg. SHA256, SHA512
 let language: String = "EST" // EST, ENG, RUS
 let trustedCertificates: [String] = []
 let displayText: String = "Sign with My Service"
 let displayTextFormat: String = "GSM-7" // GSM-7 or UCS-2
 
-func getSession(baseUrl: String, uuid: String, phoneNumber: String, nationalIdentityNumber: String, hash: String, hashType: String, language: String, trustedCertificates: [String]?, completionHandler: @escaping (Result<SessionResponse, SigningError>) -> Void) -> Void {
-    do {
-        _ = try RequestSession.shared.getSession(baseUrl: baseUrl, requestParameters: SessionRequestParameters(relyingPartyName: kRelyingPartyName, relyingPartyUUID: uuid, phoneNumber: phoneNumber, nationalIdentityNumber: nationalIdentityNumber, hash: hash, hashType: hashType, language: language, displayText: displayText, displayTextFormat: displayTextFormat), trustedCertificates: trustedCertificates) { (sessionResult) in
-            
-            switch sessionResult {
-            case .success(let response):
-                // Session ID received successfully
-            case .failure(let sessionError):
-                // Failed with error
-            }
-        }
-    } catch let error {
+RequestSession.shared.getSession(baseUrl: baseUrl, requestParameters: SessionRequestParameters(relyingPartyName: relyingPartyName, relyingPartyUUID: uuid, phoneNumber: phoneNumber, nationalIdentityNumber: nationalIdentityNumber, hash: hash, hashType: hashType, language: language, displayText: displayText, displayTextFormat: displayTextFormat), trustedCertificates: trustedCertificates) { (sessionResult) in
+    switch sessionResult {
+    case .success(let response):
+        // Session ID received successfully
+    case .failure(let sessionError):
         // Failed with error
     }
 }
@@ -178,25 +165,14 @@ let sessionId: String = "sessionId" // From "getSession" completionHandler
 let timeoutMs: Int? = 5000 // Poll every 5 seconds
 let trustedCertificates: [String] = []
 
-func getSessionStatus(baseUrl: String, process: PollingProcess, sessionId: String, timeoutMs: Int?, trustedCertificates: [String]?, completionHandler: @escaping (Result<SessionStatusResponse, SigningError>) -> Void ) {
-    DispatchQueue.main.async {
-        Timer.scheduledTimer(withTimeInterval: TimeInterval(kDefaultTimeoutS), repeats: true) { timer in
-            do {
-                _ = try RequestSession.shared.getSessionStatus(baseUrl: baseUrl, process: process, requestParameters: SessionStatusRequestParameters(sessionId: sessionId, timeoutMs: timeoutMs), trustedCertificates: trustedCertificates) { (sessionStatusResult: Result<SessionStatusResponse, SigningError>) in
-                    switch sessionStatusResult {
-                    case .success(let sessionStatus):
-                        timer.invalidate()
-                        // Successfully retrieved result
-                    case .failure(let sessionError):
-                        timer.invalidate()
-                        // Failed with error
-                    }
-                }
-            } catch let error {
-                timer.invalidate()
-                // Failed with error
-            }
-        }
+RequestSession.shared.getSessionStatus(baseUrl: baseUrl, process: process, requestParameters: SessionStatusRequestParameters(sessionId: sessionId, timeoutMs: timeoutMs), trustedCertificates: trustedCertificates) { (sessionStatusResult: Result<SessionStatusResponse, SigningError>) in
+    switch sessionStatusResult {
+    case .success(let sessionStatus):
+        timer.invalidate()
+        // Successfully retrieved result
+    case .failure(let sessionError):
+        timer.invalidate()
+        // Failed with error
     }
 }
 ```
@@ -277,7 +253,7 @@ let documentNumber: String = "PNOEE-372" // Document number from "getCertificate
 let relyingPartyName: String = "My Service"
 let uuid: String = "00000000-0000-0000-0000-000000000000"
 let hash: String = "aGFzaA=="
-let hashType: String = "SHA256" // Eg. SHA256
+let hashType: String = "SHA256" // Eg. SHA256, SHA512
 let displayText: String = "Sign with My Service"
 
 let signparams = SIDSignatureRequestParameters(relyingPartyName: relyingPartyName, relyingPartyUUID: uuid, hash: hash, hashType: hashType, displayText: displayText, vcChoice: true)
