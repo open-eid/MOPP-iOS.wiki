@@ -11,7 +11,7 @@ Once you have Homebrew and CocoaPods installed, you need to install swift-sh and
 3. Run command "pod install".
 4. Open MoppApp.xcworkspace, select MoppApp project from the Project navigator, click on MoppApp target, choose Build Settings tab from the top. Fill the fields with the following values:  
 &nbsp;&nbsp; 4.1. DEFAULT_CENTRAL_CONFIGURATION_URL = https://id.eesti.ee  
-&nbsp;&nbsp; 4.2. DEFAULT_CENTRAL_CONFIGURATION_UPDATE_INTERVAL = 7  
+&nbsp;&nbsp; 4.2. DEFAULT_CENTRAL_CONFIGURATION_UPDATE_INTERVAL = 4  
 &nbsp;&nbsp; 4.3. DEFAULT_CENTRAL_CONFIGURATION_TSL_URL = https://ec.europa.eu/tools/lotl/eu-lotl.xml  
 
 * To validate signatures in offline mode, eu-lotl.xml and EE.xml files are bundled in  "MoppApp/MoppApp/tslFiles.bundle" file. You can manually update TSL files by downloading the latest TSL files:  
