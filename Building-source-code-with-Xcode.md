@@ -1,3 +1,5 @@
+Before building the source code, please check the requirements: [Requirements to use RIA DigiDoc](https://github.com/open-eid/MOPP-iOS/wiki/How-to-use#requirements)
+
 This project needs **Homebrew** to be installed on user computer. If you don't have Homebrew installed in your machine, or are using older version of Homebrew, you can find the installation instructions on Homebrew website: https://brew.sh
 
 This project also uses **CocoaPods** for dependencies management. If you don't have CocoaPods installed in your machine, or are using older version of CocoaPods, you can install it in terminal by running command "sudo gem install cocoapods". For more information go to https://cocoapods.org/
