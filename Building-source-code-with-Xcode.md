@@ -8,12 +8,7 @@ Once you have Homebrew installed, you need to install swift-sh, that this projec
 
 1. In terminal navigate to MoppApp folder in project.
 2. Run command "brew install mxcl/made/swift-sh" to install [Swift-sh](https://github.com/mxcl/swift-sh)
-4. Open MoppApp.xcodeproj, select MoppApp project from the Project navigator, click on MoppApp target, choose Build Settings tab from the top. Fill the fields with the following values:  
-&nbsp;&nbsp; 4.1. DEFAULT_CENTRAL_CONFIGURATION_URL = https://id.eesti.ee  
-&nbsp;&nbsp; 4.2. DEFAULT_CENTRAL_CONFIGURATION_UPDATE_INTERVAL = 4  
-&nbsp;&nbsp; 4.3. DEFAULT_CENTRAL_CONFIGURATION_TSL_URL = https://ec.europa.eu/tools/lotl/eu-lotl.xml  
-
-* To validate signatures in offline mode, eu-lotl.xml and EE.xml files are bundled in  "MoppApp/MoppApp/tslFiles.bundle" file. You can manually update TSL files by downloading the latest TSL files:  
+4. To validate signatures in offline mode, eu-lotl.xml and EE.xml files are bundled in  "MoppApp/MoppApp/tslFiles.bundle" file. You can manually update TSL files by downloading the latest TSL files:  
 &nbsp;&nbsp; 1. https://ec.europa.eu/tools/lotl/eu-lotl.xml -> Rename file to "eu-lotl.xml"  
 &nbsp;&nbsp; 2. https://sr.riik.ee/tsl/estonian-tsl.xml -> Rename file to "EE.xml"  
 &nbsp;&nbsp; 3. Move these files to "MoppApp/MoppApp/tslFiles.bundle"
